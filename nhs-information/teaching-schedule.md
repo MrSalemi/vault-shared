@@ -115,8 +115,10 @@ grading — not for exams, labs, make-ups or retakes. The grading task covers it
 1. Grade.
 2. Confirm with the PLC that exams can go back. Another teacher may not
    have given the exam yet.
-3. Print the bubble-sheet responses and the question descriptions.
-4. Return the OR papers. MC papers stay with Ray.
+3. Print the bubble-sheet responses.
+4. Return the entire test, MC and OR. (Ray, 2026-11-13: the PLC agreed to
+   return the whole test, so MC papers no longer stay with Ray and the
+   question descriptions are not printed.)
 
 A step can share a day with the one before it, but never come before it.
 The PLC check and the prints happen once and serve every section.
