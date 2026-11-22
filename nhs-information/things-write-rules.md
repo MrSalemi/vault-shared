@@ -9,6 +9,7 @@ A standing fact. Present tense. If it becomes wrong, edit this file.
 - The MCP cannot delete
 - The three iron rules
 - What Claude may do
+- Who wrote a task
 - Someday is Ray's
 - Rows Ray cannot see
 - The daily-brief standing approval
@@ -195,6 +196,18 @@ Things by accident.
 When Claude cannot tell whether Ray or Claude wrote a task, it is Ray's. Ask,
 do not guess.
 
+## Who wrote a task
+
+Things does not record who made a task. Claude marks its own: every note Claude
+writes on a task it creates ends with the line `— Claude` (from 2026-11-13 on).
+Older Claude tasks show it in their notes: dates explained against the sheet,
+`CORRECTED` lines, "Depends on", "From [Template]". Anything else is Ray's — a bare
+title, a forwarded email, a note in his words. When unsure, it is Ray's.
+
+Claude never moves a task Ray wrote, even when it fails the Today test. Ray, 2026-11-13:
+"As usual, leave things I created alone." A Ray task that drifted gets one question in
+chat; his answer is the move.
+
 ## Someday is Ray's
 
 Claude does not read Someday and does not write to it. Ray reviews it himself
@@ -322,7 +335,12 @@ Never date a task so that it "shows up". A date that is not a must-do day is
 how Today fills with work Ray cannot do, and a full list on an empty day
 teaches him to stop trusting the list.
 
-A day Ray is away gets no tasks. When the must-do day has more work than
+A day Ray is away gets no tasks. **Every run applies this test to every task
+on Today**, and moves each Claude task that does
+not hurt today to the real day it must be done. Ray's tasks are not moved; see "Who
+wrote a task". Only then is a day called
+over-full. Ray, 2026-11-13: "Today is not a dumping ground for things I
+shouldn't forget." When the must-do day has more work than
 blocks, do not move a task onto an earlier day to make it fit. Leave the dates
 where they are and tell Ray in one line which day is over-full. He picks what
 moves.
