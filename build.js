@@ -115,8 +115,17 @@ const INLINE = /`([^`]+)`|\$(\S|\S(?:[^$\\]|\\.)*?\S)\$(?![0-9])|(?<!!)\[\[([^\]
 function runs(text, base = {}) {
   const out = [];
   const plain = (s) => {
-    if (s) out.push(new TextRun({text: s.replace(/\\\$/g, "$"),
-                                 size: BODY_SIZE, ...base}));
+    if (!s) return;
+    s = s.replace(/\\\$/g, "$");
+    // On macOS, LibreOffice falls back to Apple Color Emoji for ☕ (\u2615),
+    // which makes ☐ (\u2610) on the same line render invisible. Pin both
+    // symbols to DejaVu Sans (bundled with LibreOffice on every platform).
+    for (const part of s.split(/([\u2610\u2615]+)/)) {
+      if (!part) continue;
+      const sym = /^[\u2610\u2615]+$/.test(part);
+      out.push(new TextRun({text: part, size: BODY_SIZE, ...base,
+                            ...(sym ? {font: "DejaVu Sans"} : {})}));
+    }
   };
 
   INLINE.lastIndex = 0;

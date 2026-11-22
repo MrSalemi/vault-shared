@@ -644,9 +644,16 @@ async function main() {
     const runsOf = word => (xml.match(/<w:r>[\s\S]*?<\/w:r>/g) || []).filter(r => r.includes(word));
     const teacher = runsOf('Equation');
     const plain = runsOf('ordinary');
+    const coffee = runsOf('\u2615');
+    const box = runsOf('\u2610');
     check('the teacher line is light grey',
           teacher.length > 0 && teacher.every(r => /w:color w:val="A6A6A6"/.test(r)),
           teacher.join(' '));
+    check('coffee and checkbox symbols pin to DejaVu Sans',
+          coffee.length > 0 && box.length > 0
+          && coffee.every(r => /DejaVu Sans/.test(r))
+          && box.every(r => /DejaVu Sans/.test(r)),
+          coffee.concat(box).join(' '));
     check('an ordinary note keeps its dark grey',
           plain.length > 0 && plain.every(r => /w:color w:val="595959"/.test(r)),
           plain.join(' '));
