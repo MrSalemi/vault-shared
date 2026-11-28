@@ -45,11 +45,14 @@ function parse(src, vars = {}) {
 
   const flushList = (marker, kind) => {
     const items = [];
+    // A numbered list keeps the number its first item was written with, so
+    // a list that a code block interrupts can carry on: 1, 2, code, 3.
+    const start = kind === "n" ? parseInt(lines[i], 10) : undefined;
     while (i < lines.length && marker.test(lines[i])) {
       items.push(lines[i].replace(marker, "").trim());
       i++;
     }
-    blocks.push([kind, items]);
+    blocks.push(start === undefined ? [kind, items] : [kind, items, start]);
   };
 
   while (i < lines.length) {

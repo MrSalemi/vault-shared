@@ -351,6 +351,26 @@ async function main() {
     check('the second list is a new sequence', ids[1] !== ids[2], ids.join(','));
   }
 
+  // A list a code block interrupts carries on when its next item is written
+  // 3, as the Unit 03 guides do. A list written from 1 starts over (above).
+  console.log('\nA list written 1, 2, code, 3 counts on');
+  const wLC = scratchUnit();
+  const srcLC = path.join(wLC, 'g.md');
+  fs.writeFileSync(srcLC, guide(
+    '1. First.\n2. Second.\n\n```\nsome command\n```\n\n3. Third.\n4. Fourth.\n\n' +
+    'A paragraph between.\n\n1. New list.\n'
+  ));
+  const rLC = build(wLC, srcLC);
+  check('builds', rLC.ok, rLC.err.trim());
+  if (rLC.ok) {
+    const {xml} = await textOf(path.join(wLC, 'Test.docx'));
+    const ids = [...xml.matchAll(/<w:numId w:val="(\d+)"\/>/g)].map(m => m[1]);
+    check('five numbered items', ids.length === 5, ids.join(','));
+    check('3 and 4 carry on the list before the code block',
+          ids[0] === ids[1] && ids[1] === ids[2] && ids[2] === ids[3], ids.join(','));
+    check('a list written from 1 still starts over', ids[3] !== ids[4], ids.join(','));
+  }
+
   // --- Math survives where text already works ----------------------------
   // Equations turn up inside worksheet problems, which are numbered lists and
   // table cells as often as paragraphs.

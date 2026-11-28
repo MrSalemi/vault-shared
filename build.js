@@ -373,7 +373,7 @@ const LEADS_INTO = new Set(["code", "b", "n", "table"]);
 function render(blocks, contentDir) {
   const out = [];
   for (let at = 0; at < blocks.length; at++) {
-    const [kind, payload] = blocks[at];
+    const [kind, payload, start] = blocks[at];
     const next = at + 1 < blocks.length ? blocks[at + 1][0] : null;
     const nextIsImage = next === "image";
     const nextStartsSection = next === "h1" || next === "h2" || next === "title";
@@ -485,7 +485,9 @@ function render(blocks, contentDir) {
       payload.forEach(t => out.push(bulletP(t)));
       out.push(new Paragraph({children: [], spacing: {after: 60}}));
     } else if (kind === "n") {
-      const list = ++numberedLists;
+      // A list written starting at 1 is a new list. One that starts higher
+      // carries on the list before it, across a code block or a note.
+      const list = start > 1 && numberedLists > 0 ? numberedLists : ++numberedLists;
       payload.forEach(t => out.push(numP(t, list)));
       out.push(new Paragraph({children: [], spacing: {after: 60}}));
     } else if (kind === "image") {
