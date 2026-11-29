@@ -375,8 +375,9 @@ printf "%-10s %s\n" carlito "$(fc-list | grep -ic carlito) faces (want 4)"
 [ -d "$CLASS_DEV_DIR" ] && echo "CLASS_DEV_DIR ok" || echo "CLASS_DEV_DIR MISSING (see §4)"
 ```
 
-**The school network blocks npm and GitHub.** Anything needing a download has to
-happen at home or on another network. Install once and it is local afterwards.
+**The school network blocks npm.** `npm install` has to happen at home or on
+another network. Install once and it is local afterwards. GitHub is not
+blocked for Ray at school (Ray, 2026-11-29).
 
 ---
 
