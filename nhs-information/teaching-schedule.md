@@ -240,7 +240,13 @@ stopping at `0107` is that decision's fingerprint, not a gap.
 to teach the class, so nothing hangs on it. They sit in Anytime. See
 `things-write-rules.md`, "Today holds only what must be done today".
 
-**The lecture notes are a topic list Ray glances at while teaching.** Page one is
+**The lecture notes are a topic list Ray glances at while teaching.** Page one
+opens with `# Students Learn`, the same list as the lesson plan's, word for
+word: one to four lines, the first naming the physics idea ("Conservation of
+mechanical energy"), the rest what students do with it. It is what a student
+reads aloud when a visitor asks what the class is learning. Ray writes it on the
+iPad as the first step of the lecture, and students copy it into their notebooks
+(Ray, 2026-12-01; physics DECISIONS #117, from 04.06 on). Then
 `# Topics`, a short bulleted list of topic names in order, a few words each.
 A topic that is a set may carry its members after a colon ("The five forces:
 F_gravity, F_applied, F_tension, F_normal, F_friction"). Then `# Videos`,
@@ -283,7 +289,8 @@ The layout is fixed:
 1. A lead line with each section's date.
 2. The steps, as a table: one row per step and a box each for Blue 2, Red 2 and
    Red 3. `<widths 6 1 1 1>` goes on the line above the table.
-3. **Bring**, **Students will be able to**, **Massachusetts standards**,
+3. **Bring**, **Students Learn** (the same list as the lecture notes, physics
+   DECISIONS #117), **Massachusetts standards**,
    **Watch for**.
 
 Two pages at most, with the table at the top of page one. Every step goes in
