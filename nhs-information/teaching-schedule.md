@@ -107,6 +107,10 @@ all three sections on a Red day, which has one block.
 
 Grading one section's lab takes at least 80 minutes, one full block.
 
+**A lab report is due at the section's next class after the lab** (Ray,
+2026-12-03). Its grading task can never land before that class. Date it for a
+free block on or after the due day.
+
 **Grading and PowerSchool happen at the same time.** Ray enters grades in
 PowerSchool as he grades. There is no separate "Update PowerSchool" task after
 grading — not for exams, labs, make-ups or retakes. The grading task covers it.
@@ -162,7 +166,8 @@ three physics sections".
 **Formative warm-ups (from Unit 03, physics DECISIONS #105, #106).** Every
 teaching lesson has a `GUULL` Got It / Missed It sheet: print it two-sided, one
 per student, the school day before the first section has the lesson. The
-`FUULL` warm-up is projected, never printed. `S0000 Warm-up Answer Sheet`
+`FUULL` warm-up is projected, never printed. A `UUULL` connection
+writing sheet is not printed either (Ray, 2026-12-03). `S0000 Warm-up Answer Sheet`
 gets no print task: Ray keeps a large stock (Ray, 2026-11-11). No
 warm-up on lab, review, exam or spare days. Printing is at school only.
 

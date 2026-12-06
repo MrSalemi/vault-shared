@@ -385,6 +385,11 @@ Anthropic's 500-line guideline.
 Run by `daily-brief` on Sundays only. Read `get_anytime` and `get_projects` and
 build two lists.
 
+**Open items only** (Ray, 2026-12-06). `get_anytime` also returns items in the
+Trash, and canceled ones. Check each against `get_trash` and the logbook
+(`search_advanced` with `status: canceled`) and drop any match. Trashed or
+canceled work is never named in a report.
+
 **Undated projects** — a project with no start date. A deadline does not count
 as a date (see "Dates mean something"); print the deadline beside the project
 when it has one, because those are the urgent entries. Skip:
