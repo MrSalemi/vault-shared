@@ -99,6 +99,10 @@ deleted every one that was made and dropped the rule on 2026-10-12.
 
 Physics grading is not only exams. A lab also creates a grading task.
 
+**Exams are graded in Akindi the day of the test** (Ray, 2026-12-10). Each
+section's grading task is dated the day that section sits the exam, never a
+later day.
+
 **Grading takes about 2 minutes per student test** (Ray, timed 2026-10-17).
 A section's time is its student count times 2 minutes; the Akindi roster has
 the counts. All 43 students take about 90 minutes, a little over one block.
@@ -233,12 +237,9 @@ stopping at `0107` is that decision's fingerprint, not a gap.
 ### From `lNNNN.md` — the Teaching Plan
 
 1. **Print the Teaching Plan** — Ray's own copy, not the students'.
-2. **Make the video** for that lesson.
-3. **Post the video to YouTube and link it in Google Classroom.**
 
-**The video tasks get no date and no deadline.** Ray does not need the video
-to teach the class, so nothing hangs on it. They sit in Anytime. See
-`things-write-rules.md`, "Today holds only what must be done today".
+That is the only task. **No video tasks** — no "Make the video", no "Post the
+video" (Ray, 2026-12-11: "Stop adding video tasks").
 
 **The lecture notes are a topic list Ray glances at while teaching.** Page one
 opens with `# Students Learn`, the same list as the lesson plan's, word for
@@ -357,6 +358,16 @@ Physics Unit`, named like `Unit 03 Dynamics Start`. The template holds the
 unit-start tasks, the MagicSchool room among them. Copy every task and date
 each one for the school day before the first section's first lesson of the
 unit, unless the task says otherwise. Area School, all three physics tags.
+**Skip the template's "New seating chart" task** — seating changes by term,
+not by unit (see below).
+
+## A new term — new seating chart
+
+Ray makes a new physics seating chart every term (Ray, 2026-12-11), not every
+unit. One Things task per term, "New seating chart — Term N", dated and due
+the school day before the term's first physics class. Term ends are in
+`red-blue-2026-2027-schedule-calendar.md`, "Term boundaries". Area School,
+all three physics tags.
 
 How to set up the MagicSchool room is in `physics/reference/magicschool.md`
 (physics DECISIONS #128). Ray, 2026-11-12: Unit 04 started with no start
@@ -369,7 +380,7 @@ students.** It needs the school copier and the student counts, so its date steps
 back to the last school day Ray is actually in.
 
 Everything else is home work — printing the Teaching Plan, working the sheet by
-hand, making the video, posting it, and every build.
+hand, and every build.
 Those can land on a weekend, a holiday or a day Ray is out sick, and they do not
 compete for a prep block.
 
