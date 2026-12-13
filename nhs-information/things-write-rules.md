@@ -4,6 +4,7 @@ A standing fact. Present tense. If it becomes wrong, edit this file.
 
 ## Contents
 
+- The server and its tools
 - When the MCP fails, read the log before guessing
 - The MCP is the only route
 - The MCP cannot delete
@@ -24,20 +25,54 @@ A standing fact. Present tense. If it becomes wrong, edit this file.
 - Why the rules exist
 - Where this came from
 
+## The server and its tools
+
+The `things` MCP is `mgomes/things-mcp` from GitHub (Ray, 2026-12-13). It
+replaced the Python `Things3-MCP-server`, whose macOS "Python would like to
+access data from other apps" dialog took Things down on any morning the server
+had to start fresh. Ask `get_device_info` which servers are up; do not trust a
+list written here.
+
+Skills name the job, not an old tool. The tools, by job:
+
+| Job | Tool |
+|---|---|
+| Today, Inbox, Upcoming, Anytime, Someday, Logbook, Trash | `things-todos` with `list` |
+| Tasks in one project, area or tag | `things-todos` with `project`, `area` or `tag` |
+| One task, or a project with its tasks | `things-get` |
+| Projects | `things-projects` |
+| Areas, tags | `things-areas`, `things-tags` |
+| Find by text | `things-search` (`includeCompleted` adds the Logbook) |
+| New task | `things-add` |
+| New project | `things-add-project` |
+| Change dates, notes, tags, project, area | `things-update` |
+| Open an item in the Things window | `things-show` |
+
+How it behaves, checked 2026-12-13:
+
+- `things-todos` returns 50 items unless `limit` is set. Its `total` field says
+  how many exist; raise `limit` when `total` is larger.
+- The Logbook comes newest first and holds completed **and** canceled items;
+  the `status` field tells them apart. Items carry no completion date, so read
+  the Logbook with a `limit` (about 150 covers a week) rather than a period.
+- `things-add` with no `when` puts the task in the Inbox. Always pass `when`
+  (`anytime` for undated work) and an `area` or `project`.
+- `things-update` changes only the fields passed. `appendNotes` adds a line;
+  `notes` replaces them all.
+
 ## When the MCP fails, read the log before guessing
 
 The `things` MCP server can fail in ways that look alike from here. Claude sees
 only `get_device_info`, which reports `failed` and the server's own last words.
-That is not a diagnosis. The logs are:
+That is not a diagnosis. Claude Desktop's log is
+`~/Library/Logs/Claude/mcp-server-things.log`, which Claude cannot read.
 
-```
-~/Library/Logs/Claude/mcp-server-things.log     what Claude Desktop saw
-~/.things-mcp/logs/                             what the server itself wrote
-```
+The rest of this section was found with the old Python server. Keep it until
+the new server shows its own failures.
 
 ### Things app is not ready
 
-Every read can succeed while `update_todo` fails with `Things app is not ready`.
+Every read can succeed while a write fails with `Things app is not ready`.
 The MCP is up; the Things **app** is still launching. Wait about thirty seconds
 and try the write once more. Only a second failure means Things is unavailable
 for the run. Found 2026-09-20, which is why a run tests one write before it
@@ -128,14 +163,15 @@ around the MCP.
 
 Added 2026-09-12.
 
-## The MCP cannot delete
+## The MCP can delete — Claude never does
 
-There is no delete tool. The server exposes reads, `add_todo`, `add_project`,
-`update_todo`, `update_project` and `show_item`, and nothing that removes
-anything. So the no-delete rule below is not only policy — there is no
-mechanism to break it with.
+`things-delete` moves a task or project to the Trash. **Claude never calls it.**
+`things-update` can also set `status` to `completed` or `canceled`; Claude never
+completes, and cancels only under "Canceling a task" below. The old server had
+no delete tool, so this was once enforced by the tool set. Now the rule alone
+stands between Claude and Ray's tasks.
 
-Recorded 2026-09-13.
+Recorded 2026-09-13. Changed 2026-12-13 for the new server.
 
 ## The three iron rules
 
@@ -174,7 +210,7 @@ That is the whole list. Everything not on it is Ray's.
 
 ## Canceling a task
 
-The MCP can cancel a task (`update_todo` with `canceled`). It can also check
+The MCP can cancel a task (`things-update` with `status: canceled`). It can also check
 one off (`completed`). Rule 2 still forbids checking off. Canceling is allowed
 only like this:
 
@@ -205,8 +241,9 @@ Older Claude tasks show it in their notes: dates explained against the sheet,
 title, a forwarded email, a note in his words. When unsure, it is Ray's.
 
 Claude never moves a task Ray wrote, even when it fails the Today test. Ray, 2026-11-13:
-"As usual, leave things I created alone." A Ray task that drifted gets one question in
-chat; his answer is the move.
+"As usual, leave things I created alone." A Ray task that drifted stays where it is and
+is never asked about: the daily brief runs unattended and nobody answers a question
+(Ray, 2026-12-10).
 
 ## Someday is Ray's
 
@@ -245,17 +282,17 @@ list first.
 ## The write test
 
 `daily-brief` and `physics-lesson-tasks` prove Things accepts writes before they
-depend on it. **Use `update_todo` with `when` set to the task's current start
-date.** Nothing changes, and every task in `get_today` has a start date.
+depend on it. **Use `things-update` with `when` set to the task's current start
+date.** Nothing changes, and every task on Today has a start date.
 Pick a task whose start date is today or later. A past start date appears to be
 reset to today by the write: on 2026-10-16 the test moved an overdue task from
-10/14 to 10/16. `get_today` lists overdue tasks too, so check the date first.
+10/14 to 10/16. Today lists overdue tasks too, so check the date first.
 
 Do not use `notes` for this. A task with no notes has nothing to set it back to,
 and an empty `notes` value cannot be sent — the call fails before it reaches
 Things. Found 2026-09-21.
 
-**Pick the task from a `get_today` call made in the same run, and only after
+**Pick the task from a Today read made in the same run, and only after
 that call returns.** Never reuse a task id from an earlier run or from memory,
 and never fire the write test in parallel with the read. A task Ray has checked
 off since then is no longer open, and setting `when` on it appears to reopen
@@ -328,8 +365,8 @@ badly?** Priority is measured by how much it hurts Ray if the task is not done.
   not an earlier one. Never date a task early "so there is time", and never
   pull one earlier because the days before its deadline look full.
 - **It never hurts.** The task gets no date. It sits in Anytime, where Ray
-  picks it up when he has the time and the energy. The lesson videos are the
-  shape, and so is a survey he may skip.
+  picks it up when he has the time and the energy. A survey he may skip is
+  the shape.
 
 Never date a task so that it "shows up". A date that is not a must-do day is
 how Today fills with work Ray cannot do, and a full list on an empty day
@@ -358,11 +395,9 @@ Recorded 2026-10-03, stated by Ray.
 **A task that drifts is a wrongly dated task.** A task still open a day or
 more after its start date did not need doing that day. Ray, 2026-11-01: an
 empty Today at the end of the day is the test; anything left over is a
-problem. Every `daily-brief` run lists each task on Today with a start date
-before today and asks Ray, in chat, one question per task: Anytime, or the
-real date it must be done. Never re-date a drifting task to today on your own.
-Ray's own repeating tasks (Morning PT, Walk the dogs and the like) are his and
-are not asked about.
+problem. A drifting Claude task gets the Today test and moves to its real
+date or to Anytime. A drifting Ray task is left alone and never asked about
+(Ray, 2026-12-10: the daily brief runs unattended and gives no action items).
 
 ## What a conflict is
 
@@ -382,12 +417,12 @@ Anthropic's 500-line guideline.
 
 ## The Sunday check
 
-Run by `daily-brief` on Sundays only. Read `get_anytime` and `get_projects` and
+Run by `daily-brief` on Sundays only. Read the Anytime list and `things-projects` and
 build two lists.
 
-**Open items only** (Ray, 2026-12-06). `get_anytime` also returns items in the
-Trash, and canceled ones. Check each against `get_trash` and the logbook
-(`search_advanced` with `status: canceled`) and drop any match. Trashed or
+**Open items only** (Ray, 2026-12-06). The old server's Anytime read also
+returned trashed and canceled items. Keep the check: drop anything whose
+`status` is not `open`, and anything that also appears in the Trash list. Trashed or
 canceled work is never named in a report.
 
 **Undated projects** — a project with no start date. A deadline does not count
@@ -443,6 +478,9 @@ absence of a delete tool recorded, and the meaning of a date written down.
 
 Changed 2026-09-17: recorded the AppleScript permission hang and how to tell
 it from a server that never starts.
+
+Changed 2026-12-13: the server is now `mgomes/things-mcp`. Tool map added, the
+delete rule rewritten for a server that has a delete tool.
 
 Moved here from Google Drive `FACTS/` on 2026-09-16. Things 3 runs on both of
 Ray's Macs, so these rules have to travel with him. Drive does not. See
