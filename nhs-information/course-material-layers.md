@@ -79,16 +79,17 @@ Two kinds of Claude project, and they do not overlap.
 
 | Project | Owns | Means |
 |---|---|---|
-| Life Planning | Scheduled | the Red Blue 2627 sheet, every `CALENDAR.md`, and every dated task in Things 3 |
+| Life Planning | Scheduled | the Red Blue 2627 sheet and every dated task in Things 3 |
 | One per vault | Built, Deployed | lessons, worksheets, labs, guides — making them and putting them in Class Development |
 
-**Life Planning is the only writer of dates.** It re-cuts the `CALENDAR.md`
-files from the sheet and it creates the build, print and work-by-hand tasks with
-their deadlines already worked out. A vault thread reads its own `CALENDAR.md`
-and never edits it, and never writes to Things 3.
+**Life Planning is the only writer of dates.** It creates the build, print and
+work-by-hand tasks with their deadlines already worked out. Every thread reads
+dates straight from the Red Blue sheet; there are no `CALENDAR.md` copies
+(retired 2026-12-17, planning DECISIONS #45). A vault thread never writes to
+Things 3.
 
 **Life Planning may edit anything in a vault except curriculum.** `STATUS.md`,
-`DECISIONS.md`, `CALENDAR.md` and the notes around them are all fair game — when
+`DECISIONS.md` and the notes around them are all fair game — when
 dates move, the `STATUS.md` line that states them moves too, in the same run.
 What it never modifies is curriculum: lectures, worksheets, evals, labs and
 guides. Those belong to the vault's own project. **Lesson plans are planning,
@@ -117,8 +118,6 @@ Recorded 2026-09-19, stated by Ray.
 
 A vault `STATUS.md` that calls a unit closed means closed to development, not
 closed to teaching. A closed unit is usually the one being taught right now.
-
-A vault `CALENDAR.md` is a copy of the sheet and goes stale. The sheet wins.
 
 ## Before calling something missing from a vault
 

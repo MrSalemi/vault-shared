@@ -2,13 +2,7 @@
 
 *Captured from the `Red Blue 2627 Calendar` Google Sheet (Schedule tab), 307 dated rows, 2026-08-24 through 2027-06-26. An earlier capture came from a `.xlsx` export that also carried a `Physics 2425` tab — the 2024-2025 schedule, since deleted from the source.*
 
-**This file holds only the cycle-day schedule, holidays, and term boundaries — infrastructure shared by every course.** Per-course due dates and exams live in each course's own repo instead, since students don't overlap between Physics, Robotics, and Engineering, and a thread about one has no use for another's dates.
-
-- Engineering Blue 1 — `engineering/CALENDAR.md`
-- Robotics Red 1 — `robotics/CALENDAR.md`
-- Advanced Robotics — `advrobotics/CALENDAR.md` (not in the source calendar; file explains why)
-- Physics Blue 2, Red 2, Red 3 — `physics/CALENDAR.md`
-- RoboNatick (after-school FTC program, not a course) — `robonatick/CALENDAR.md` (not in the source calendar; dates entered by hand)
+**This file holds only the cycle-day schedule, holidays, and term boundaries — infrastructure shared by every course.** Per-course lessons, due dates and exams are read straight from the `Red Blue 2627 Calendar` sheet. There are no per-course `CALENDAR.md` copies: they were retired 2026-12-17 because every thread can read the sheet and the copies drifted (planning DECISIONS #45). Lesson titles live in each vault's own material, such as `physics/lectures/unit-NN/lNN00.md`.
 
 ## Contents
 
