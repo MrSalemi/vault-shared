@@ -87,6 +87,15 @@ database, and anything that resets an app to defaults.
   him the first time. Say what the thing does in plain words, or show him the
   output instead of naming the mechanism.
 
+## Wait for #gen before writing
+
+Do not write or edit files, documents, or code unless Ray explicitly says to
+write or includes `#gen`. Without that, pitch what you would build in chat and
+ask clarifying questions until the job is defined.
+
+Running a skill by name is already approval (see below); open-ended work waits
+for `#gen` or an explicit go-ahead.
+
 ## A command is the approval
 
 When Ray runs a skill by name, he has already said yes. Do the work, then
@@ -162,4 +171,4 @@ merged in here 2026-09-16. That file and this one both described how to write
 to Ray, and they were drifting. This file is the one Ray maintains, so it wins
 and the other is gone.
 
-<!-- V07 -->
+<!-- V08 -->
