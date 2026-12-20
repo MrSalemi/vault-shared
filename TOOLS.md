@@ -6,7 +6,7 @@ grammar, `course.js`, the rules that bite. This file is the *operator* manual:
 the tools, their dependencies, how to be on the current version, and the gate
 that has to pass before a push.
 
-*V02 — 2026-09-13*
+*V03 — 2026-12-20*
 
 ---
 
@@ -307,6 +307,13 @@ matching bytes.
 | `pdftoppm` | page counting | Poppler 22.02.0 | `brew install poppler` |
 | `git` | — | 2.39.5 | Xcode CLT |
 
+**LibreOffice hangs inside the Antigravity macOS sandbox.** Any command that
+invokes `soffice` (`build-all.sh`, `topdf.js`, or `preflight.sh` without
+`NO_SOFFICE=1`) must run with `BypassSandbox: true` and
+`NotificationTimeoutSeconds` set, or it hangs silently. Keep non-`soffice`
+commands (`pdffonts`, `pdftoppm`, `test-build.js` with `NO_SOFFICE=1`)
+sandboxed.
+
 Plus **one npm dependency**, `docx@9.7.1`, installed into this repo:
 
 ```bash
@@ -542,3 +549,7 @@ Leaving changes uncommitted and handing Ray this block applies **only** inside a
   that. **Deprecations are not silenced** — DEP0190 was ours, from
   `execFileSync(..., {shell: true})` in `topdf.js`, and it was fixed there.
   Never shell out to find a program; search `process.env.PATH`.
+- **LibreOffice (`soffice`) hangs silently inside the Antigravity macOS
+  sandbox** (hit 2026-12-20 building `p12.md` for 22 minutes). Run
+  `build-all.sh`, `topdf.js`, and full `preflight.sh` with
+  `BypassSandbox: true` and a `NotificationTimeoutSeconds` watchdog.
