@@ -125,8 +125,14 @@ gone.
 So the test is not "should I mention this." It is "have I created the task." A
 report that names work without creating it has done half the job.
 
-See `nhs-information/things-write-rules.md` for what Claude may and may not
-write.
+Things 3 iron rules (every session, no exceptions):
+
+- **Never delete anything from Things.** Not a task, project, heading, or checklist item — not even one you just created.
+- **Never complete a task.** Never mark a task done or reschedule it out of sight; closing tasks is Ray's alone.
+- **Never change a project's title or area.**
+- **Cancel only when Ray names the task** in the same conversation and says to remove or cancel it (never during `daily-brief`). Outside `daily-brief`, show proposed new tasks and get a yes before writing unless Ray already said to write them.
+
+See `nhs-information/things-write-rules.md` for the full MCP, dating, and `daily-brief` rules.
 
 ## Building things
 
@@ -171,4 +177,4 @@ merged in here 2026-09-16. That file and this one both described how to write
 to Ray, and they were drifting. This file is the one Ray maintains, so it wins
 and the other is gone.
 
-<!-- V10 -->
+<!-- V11 -->
