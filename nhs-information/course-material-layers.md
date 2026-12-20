@@ -122,8 +122,9 @@ closed to teaching. A closed unit is usually the one being taught right now.
 ## Before calling something missing from a vault
 
 This session reads the home Mac's copy of the vaults. Work done on the school
-laptop is not there until Ray pulls. **Ask Ray to run `pullvaults` before saying
-a file is missing, and before writing that into any `STATUS.md`.**
+laptop is not there until pulled. **Run `git pull` on the vault directly before
+saying a file is missing, and before writing that into any `STATUS.md`.** Only
+inside a Claude Cowork mount should you ask Ray to run `pullvaults` instead.
 
 ## Naming work by layer
 

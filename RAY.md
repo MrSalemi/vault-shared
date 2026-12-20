@@ -138,6 +138,13 @@ write.
   the reference example: synthetic fixtures, no real course content,
   fast (no LibreOffice/network), and runs on every push.
 
+## Illustrate student guides
+
+Whenever a picture makes a guide or step easier for students to understand,
+include a clear illustration in the guide's `images/` folder. Make every
+illustration legible when printed in black and white, with no decorative
+clutter.
+
 ## Editing across vaults
 
 - Any thread may fix a **fact** in any vault it can reach — a wrong date, a
@@ -146,22 +153,15 @@ write.
 - **Content and structure work** — building lessons, rewriting sections,
   adding files — stays in that vault's own thread, which has read its
   `STATUS.md` and `DECISIONS.md` first.
-- A thread editing a vault that is not its own leaves the change
-  uncommitted and hands Ray the commit and push commands. Ray can see every
-  open thread; a thread cannot.
+- When a thread fixes a fact in another vault natively on the Mac, stage only the file(s) it changed, commit with no attribution lines, and push — never sweeping in unrelated dirty files. Through a Claude Cowork mount, leave it uncommitted and hand Ray the commands.
 
 ## Version control
 
-- Ray controls all commits and pushes, in every repo, including this one
-  (`vault-shared`). No skill or script commits or pushes on his behalf,
-  under any circumstances — prepare files and hand him the exact commands
-  instead.
-- When handing Ray commands to copy, always include the push in the same
-  block. A commit he has to follow with a push he types himself is a
-  half-finished hand-off.
-- Commit messages carry no attribution lines — no `Co-Authored-By`, no
-  `Claude-Session`, nothing naming Claude. Ray, 2026-10-22: "They are not
-  helpful."
+- Native Mac sessions (Antigravity) run `git pull`, `git add`, `git commit`, and `git push` directly in every repo, including `vault-shared` (Ray, 2026-12-20).
+- Stage only the files this thread touched — never `git add .` or `git commit -a` when unrelated uncommitted work sits in the vault.
+- Never force-push (`--force`), never bypass hooks (`--no-verify`), and never run destructive git commands (`git reset --hard`, `git clean`). If a pull, push, or hook fails, stop and report the error.
+- **Claude Cowork mount exception:** only inside a Cowork mount (`/sessions/<name>/mnt/...`), where write-mode git (including `git status`) leaves `.git/index.lock` files and sandbox paths, leave files uncommitted and hand Ray one code block with both commit and push.
+- Commit messages carry no attribution lines — no `Co-Authored-By`, no `Claude-Session`, nothing naming Claude or Antigravity. Ray, 2026-10-22: "They are not helpful."
 
 ## Where this came from
 
@@ -171,4 +171,4 @@ merged in here 2026-09-16. That file and this one both described how to write
 to Ray, and they were drifting. This file is the one Ray maintains, so it wins
 and the other is gone.
 
-<!-- V08 -->
+<!-- V10 -->

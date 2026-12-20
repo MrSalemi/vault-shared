@@ -44,7 +44,14 @@ no such file — then only one vault is mounted and the target sits outside it.
 Ask for `~/vaults` to be mounted rather than a single vault. Nothing else in
 this file will work until then.
 
-**If you are a thread:** check the state, do not change it.
+**If you are a native Mac thread (Antigravity):** check and update directly:
+
+```bash
+git -C ~/vaults/shared status
+git -C ~/vaults/shared pull
+```
+
+**If you are inside a Claude Cowork mount** (`/sessions/<name>/mnt/...`): check the state, do not change it.
 
 ```bash
 git -C ~/vaults/shared log --oneline -3        # safe
@@ -56,7 +63,7 @@ index and takes `.git/index.lock`, and through a Cowork mount that lock can be
 left behind and block Ray's next git command. If you need it, run it once and
 report any lock error rather than retrying.
 
-If the branch check says **DETACHED**, or the log looks behind, hand Ray the
+In a Cowork mount, if the branch check says **DETACHED**, or the log looks behind, hand Ray the
 commands below and wait. Do not run them yourself; see §5.
 
 **If you are Ray, at a terminal:**
@@ -477,18 +484,18 @@ cd ~/vaults/robotics/guides && ../shared/build-all.sh -f
 and a look at the page counts and at a rendered page. A change here reaches
 **five vaults at once** now — there is no pin holding any of them back.
 
-### Handing off
+### Committing and pushing
 
-Threads do not run git in Ray's vaults; write the files and give him the
-commands. Cowork mounts a vault at a per-session sandbox path, git writes that
-absolute path into its own plumbing, and `git status` alone is enough to leave a
-stale `.git/index.lock` behind.
+Native Mac threads (Antigravity) stage only the files they changed, commit with no attribution lines, and `git push` directly — letting the `pre-push` hook run `preflight.sh` (never `--no-verify`, never `--force`).
 
 ```bash
 cd ~/vaults/shared
-git commit -am "<what changed>"
+git add <files>
+git commit -m "<what changed>"
 git push                          # the hook runs preflight and can refuse
 ```
+
+Leaving changes uncommitted and handing Ray this block applies **only** inside a Claude Cowork mount (`/sessions/<name>/mnt/...`), where git writes absolute sandbox paths into its plumbing and `git status` alone can leave a stale `.git/index.lock` behind.
 
 ---
 
