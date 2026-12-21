@@ -200,8 +200,9 @@ Adding tasks to a project Ray created is fine. Renaming it or moving it is not.
 - When Ray says to just write it — "just update my Things list", "don't ask,
   write it" — that is the yes. Claude writes, then shows the table of what
   landed. It does not stall for a second confirmation he already gave.
-- Change dates on any task, including tasks Ray wrote, when the sheet or the
-  calendar moved under it.
+- Change dates on future-dated (Upcoming) tasks when the sheet or the
+  calendar moved under them. **Never move any task off Today** (see "Today
+  holds only what must be done today").
 - Edit the notes on a task it created, and on any task whose notes it wrote,
   to correct reasoning that turned out wrong.
 - Cancel a task, but only under the rule below.
@@ -240,10 +241,12 @@ Older Claude tasks show it in their notes: dates explained against the sheet,
 `CORRECTED` lines, "Depends on", "From [Template]". Anything else is Ray's — a bare
 title, a forwarded email, a note in his words. When unsure, it is Ray's.
 
-Claude never moves a task Ray wrote, even when it fails the Today test. Ray, 2026-11-13:
-"As usual, leave things I created alone." A Ray task that drifted stays where it is and
-is never asked about: the daily brief runs unattended and nobody answers a question
-(Ray, 2026-12-10).
+Claude never moves a task Ray wrote, and **never moves any task off Today**
+(Ray's or Claude's). Ray, 2026-11-13: "As usual, leave things I created alone."
+Ray, 2026-12-21: "I don't want you to move Today tasks to any other date. I put
+them there for a reason." A task on Today stays on Today and is never asked
+about: the daily brief runs unattended and gives no action items (Ray,
+2026-12-10).
 
 ## Someday is Ray's
 
@@ -372,32 +375,28 @@ Never date a task so that it "shows up". A date that is not a must-do day is
 how Today fills with work Ray cannot do, and a full list on an empty day
 teaches him to stop trusting the list.
 
-A day Ray is away gets no tasks. **Every run applies this test to every task
-on Today**, and moves each Claude task that does
-not hurt today to the real day it must be done. Ray's tasks are not moved; see "Who
-wrote a task". Only then is a day called
-over-full. Ray, 2026-11-13: "Today is not a dumping ground for things I
-shouldn't forget." When the must-do day has more work than
-blocks, do not move a task onto an earlier day to make it fit. Leave the dates
-where they are and tell Ray in one line which day is over-full. He picks what
-moves.
+A day Ray is away gets no tasks. These dating rules govern **creating new
+tasks** and **re-dating future (Upcoming) tasks** when the sheet or calendar
+changes. **Never move any task off Today to another date or to Anytime — not
+even a Claude-created task or an overdue task.** Ray often pulls future tasks
+onto Today (or leaves them from the day before) because he intends to do them
+today (Ray, 2026-12-21: "I don't want you to move Today tasks to any other
+date. I put them there for a reason.").
+
+When Today has more block-cost work than blocks, leave the dates where they are
+and tell Ray in one line which day is over-full. He picks what moves.
 
 Corrected 2026-10-04. The first version said to work the must-do day out from
 the free blocks before the deadline. That put a build on a Sunday that was not
 due until Tuesday, and Ray asked why it was on his list.
 
-When a task is not done on its must-do day, move it to the next day it can
-still be done without hurting, or drop its date if nothing hangs on it. Do not
-leave it sitting on Today as overdue.
-
 Recorded 2026-10-03, stated by Ray.
 
-**A task that drifts is a wrongly dated task.** A task still open a day or
-more after its start date did not need doing that day. Ray, 2026-11-01: an
-empty Today at the end of the day is the test; anything left over is a
-problem. A drifting Claude task gets the Today test and moves to its real
-date or to Anytime. A drifting Ray task is left alone and never asked about
-(Ray, 2026-12-10: the daily brief runs unattended and gives no action items).
+**Tasks left on Today stay on Today.** Superseded the 2026-11-01 / 2026-11-13
+auto-move rule on 2026-12-21: moving Claude tasks off Today caused items Ray
+had intentionally placed there to disappear from his Today list. Leave every
+task on Today untouched and never ask about it in the daily brief (Ray,
+2026-12-10, 2026-12-21).
 
 ## What a conflict is
 
@@ -481,6 +480,10 @@ it from a server that never starts.
 
 Changed 2026-12-13: the server is now `mgomes/things-mcp`. Tool map added, the
 delete rule rewritten for a server that has a delete tool.
+
+Changed 2026-12-21: never move any task off Today (Ray's or Claude's). Ray puts
+tasks on Today on purpose; dating rules apply to new and future-dated tasks
+only.
 
 Moved here from Google Drive `FACTS/` on 2026-09-16. Things 3 runs on both of
 Ray's Macs, so these rules have to travel with him. Drive does not. See

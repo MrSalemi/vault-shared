@@ -130,6 +130,7 @@ Things 3 iron rules (every session, no exceptions):
 - **Never delete anything from Things.** Not a task, project, heading, or checklist item — not even one you just created.
 - **Never complete a task.** Never mark a task done or reschedule it out of sight; closing tasks is Ray's alone.
 - **Never change a project's title or area.**
+- **Never move a task off Today.** Do not reschedule any task on Today (Ray's or Claude's) to a later date or to Anytime; if it is on Today, Ray wants it there.
 - **Cancel only when Ray names the task** in the same conversation and says to remove or cancel it (never during `daily-brief`). Outside `daily-brief`, show proposed new tasks and get a yes before writing unless Ray already said to write them.
 
 See `nhs-information/things-write-rules.md` for the full MCP, dating, and `daily-brief` rules.
@@ -177,4 +178,4 @@ merged in here 2026-09-16. That file and this one both described how to write
 to Ray, and they were drifting. This file is the one Ray maintains, so it wins
 and the other is gone.
 
-<!-- V11 -->
+<!-- V12 -->
