@@ -137,6 +137,10 @@ See `nhs-information/things-write-rules.md` for the full MCP, dating, and `daily
 
 ## Building things
 
+- All Python code must follow PEP 8 conventions (79-character lines,
+  4-space indentation, two blank lines between top-level functions and
+  classes, `snake_case` functions/variables, `CamelCase` classes,
+  `UPPER_CASE` constants).
 - Any functionality added to a repo needs a test that verifies it, added
   in the same piece of work. Ray's model for AI-assisted coding is clear
   direction plus test-based verification, not manual code review — a
@@ -178,4 +182,4 @@ merged in here 2026-09-16. That file and this one both described how to write
 to Ray, and they were drifting. This file is the one Ray maintains, so it wins
 and the other is gone.
 
-<!-- V12 -->
+<!-- V13 -->
